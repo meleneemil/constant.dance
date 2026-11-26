@@ -1697,3 +1697,28 @@ body.cursor-hover .magic-cursor-core {
 
 /* Mid-size screens: let the buttons drop below the name when space runs out */
 .dream-header-inner { flex-wrap: wrap; gap: 8px; }
+
+/* Language switch: each header label reserves the width of its longer language,
+   so nothing in the top bar resizes or moves. data-en is filled in by app.js. */
+.header-controls [data-fr] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.header-controls [data-fr]::before,
+.header-controls [data-fr]::after {
+  order: 1; /* keeps the visible text first, so it sets the baseline */
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.header-controls [data-fr]::before { content: attr(data-en); }
+.header-controls [data-fr]::after { content: attr(data-fr); }
+
+#langToggleBtn {
+  justify-content: center;
+  min-width: 4.2em;
+}
