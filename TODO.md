@@ -1,7 +1,8 @@
 # To do
 
 ## Language
-- [ ] Prepare an easy English / French toggle (English stays the default).
+- [x] Easy English / French toggle (English stays the default).
+- [ ] Proofread the French text.
 
 ## Content
 - [ ] About: description of the association.
@@ -12,7 +13,7 @@
 - [ ] Logo.
 
 ## Site
-- [ ] Publish with GitHub Pages.
-- [ ] Decide on a custom domain.
+- [x] Publish with GitHub Pages.
+- [ ] Connect a custom domain through Infomaniak.
 - [ ] Check the layout on phones.
 - [ ] Remove styles left over from the first version.

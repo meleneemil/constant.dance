@@ -1690,7 +1690,10 @@ body.cursor-hover .magic-cursor-core {
   .dream-header { padding: 10px 12px; }
   .dream-header-inner { flex-direction: column; align-items: center; gap: 8px; }
   .brand-main { font-size: 1rem; letter-spacing: 2px; white-space: nowrap; }
-  .header-controls { gap: 8px; }
+  .header-controls { gap: 8px; flex-wrap: wrap; justify-content: center; }
   .core-instruction { display: none; }
   .dream-icon-btn, .dream-pill-btn { padding: 6px 12px; font-size: 0.74rem; }
 }
+
+/* Mid-size screens: let the buttons drop below the name when space runs out */
+.dream-header-inner { flex-wrap: wrap; gap: 8px; }

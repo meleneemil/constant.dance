@@ -5,6 +5,9 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Current language, 'en' or 'fr' (see section 7)
+  let currentLang = 'en';
+
   // =========================================================================
   // 1. WEB AUDIO API - CELESTIAL SOUND SYNTHESIZER (ZERO ASSETS NEEDED)
   // =========================================================================
@@ -359,14 +362,24 @@ document.addEventListener('DOMContentLoaded', () => {
   let uSpeed = 0.025;
   let isPirouetting = false;
 
-  const danceQuotes = [
-    "Movement is silence speaking ~ ✨",
-    "Pas de bourrée! 🩰",
-    "Gravity is optional! 🦄",
-    "Arabesque perfection ~ 💫",
-    "Dancing through the cosmos! 🌟",
-    "Spin, leap, release! ✨"
-  ];
+  const danceQuotes = {
+    en: [
+      "Movement is silence speaking ~ ✨",
+      "Pas de bourrée! 🩰",
+      "Gravity is optional! 🦄",
+      "Arabesque perfection ~ 💫",
+      "Dancing through the cosmos! 🌟",
+      "Spin, leap, release! ✨"
+    ],
+    fr: [
+      "Le mouvement, c'est le silence qui parle ~ ✨",
+      "Pas de bourrée ! 🩰",
+      "La gravité est facultative ! 🦄",
+      "Arabesque parfaite ~ 💫",
+      "Danse à travers le cosmos ! 🌟",
+      "Tourne, saute, relâche ! ✨"
+    ]
+  };
 
   function pickNewUnicornDestination() {
     // Wander to a new point on screen (avoiding direct center)
@@ -376,7 +389,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Trigger cute dance thoughts occasionally
     if (unicornTooltip && Math.random() > 0.4) {
-      unicornTooltip.textContent = danceQuotes[Math.floor(Math.random() * danceQuotes.length)];
+      const quotes = danceQuotes[currentLang];
+      unicornTooltip.textContent = quotes[Math.floor(Math.random() * quotes.length)];
       unicorn.classList.add('talking');
       setTimeout(() => {
         unicorn.classList.remove('talking');
@@ -461,12 +475,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const realmSections = document.querySelectorAll('.realm-section');
 
   const realmTitles = {
-    about: "About the Association",
-    classes: "Classes",
-    events: "Events",
-    gallery: "Gallery",
-    contact: "Contact"
+    about: { en: "About the Association", fr: "À propos de l'association" },
+    classes: { en: "Classes", fr: "Cours" },
+    events: { en: "Events", fr: "Agenda" },
+    gallery: { en: "Gallery", fr: "Galerie" },
+    contact: { en: "Contact", fr: "Contact" }
   };
+  let currentRealm = null;
 
   function openRealm(realmId) {
     if (!realmTitles[realmId]) return;
@@ -474,8 +489,9 @@ document.addEventListener('DOMContentLoaded', () => {
     playChord();
 
     // Set title
+    currentRealm = realmId;
     if (currentRealmTitle) {
-      currentRealmTitle.textContent = realmTitles[realmId];
+      currentRealmTitle.textContent = realmTitles[realmId][currentLang];
     }
 
     // Activate matching section
@@ -543,5 +559,81 @@ document.addEventListener('DOMContentLoaded', () => {
   if (homeBrandTrigger) {
     homeBrandTrigger.addEventListener('click', closeRealm);
   }
+
+
+  // =========================================================================
+  // 7. LANGUAGE TOGGLE (ENGLISH / FRENCH)
+  // English is the text written in index.html. The French version sits next
+  // to it in a data-fr attribute (data-fr-title, data-fr-aria-label and
+  // data-fr-content translate those attributes).
+  // =========================================================================
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const translatedAttrs = ['title', 'aria-label', 'content'];
+
+  // A ?lang=fr link wins over the visitor's saved choice; English otherwise
+  function initialLanguage() {
+    const fromUrl = new URLSearchParams(window.location.search).get('lang');
+    if (fromUrl === 'en' || fromUrl === 'fr') return fromUrl;
+    try {
+      return localStorage.getItem('lang') === 'fr' ? 'fr' : 'en';
+    } catch (e) {
+      return 'en';
+    }
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      if (el.dataset.en === undefined) el.dataset.en = el.textContent;
+      el.textContent = el.dataset[lang];
+    });
+
+    translatedAttrs.forEach(attr => {
+      document.querySelectorAll(`[data-fr-${attr}]`).forEach(el => {
+        if (!el.hasAttribute(`data-en-${attr}`)) {
+          el.setAttribute(`data-en-${attr}`, el.getAttribute(attr));
+        }
+        el.setAttribute(attr, el.getAttribute(`data-${lang}-${attr}`));
+      });
+    });
+
+    if (currentRealm && currentRealmTitle) {
+      currentRealmTitle.textContent = realmTitles[currentRealm][lang];
+    }
+
+    // The button offers the other language
+    if (langToggleBtn) {
+      const other = lang === 'en' ? 'fr' : 'en';
+      const label = other === 'fr' ? 'Passer en français' : 'Switch to English';
+      langToggleBtn.textContent = other.toUpperCase();
+      langToggleBtn.lang = other;
+      langToggleBtn.title = label;
+      langToggleBtn.setAttribute('aria-label', label);
+    }
+  }
+
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      setLanguage(currentLang === 'en' ? 'fr' : 'en');
+      playChime(659.25, 'sine', 0.2);
+
+      try {
+        localStorage.setItem('lang', currentLang);
+      } catch (e) {
+        // Storage can be blocked; the choice then lasts for this visit only
+      }
+
+      // Keep a ?lang= link in step with the choice
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', currentLang);
+        window.history.replaceState(null, '', url);
+      }
+    });
+  }
+
+  setLanguage(initialLanguage());
 
 });

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Constant Dance | Satigny &amp; Geneva</title>
-  <meta name="description" content="Constant Dance is a dance association active mainly in Satigny and open to activities in the Geneva area." />
+  <title data-fr="Constant Dance | Satigny &amp; Genève">Constant Dance | Satigny &amp; Geneva</title>
+  <meta name="description" content="Constant Dance is a dance association active mainly in Satigny and open to activities in the Geneva area." data-fr-content="Constant Dance est une association de danse active principalement à Satigny et ouverte aux activités dans la région genevoise." />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +112,7 @@
         <span class="usp usp-2">✦</span>
         <span class="usp usp-3">★</span>
       </div>
-      <div class="unicorn-speech" id="unicornTooltip">Dance like nobody's watching ~ ✨</div>
+      <div class="unicorn-speech" id="unicornTooltip" data-fr="Danse comme si personne ne regardait ~ ✨">Dance like nobody's watching ~ ✨</div>
     </div>
   </div>
 
@@ -124,27 +124,30 @@
         <span class="brand-sparkle">✦</span>
         <div class="brand-titles">
           <span class="brand-main">CONSTANT DANCE</span>
-          <span class="brand-sub">SATIGNY · GENEVA</span>
+          <span class="brand-sub" data-fr="SATIGNY · GENÈVE">SATIGNY · GENEVA</span>
         </div>
       </div>
 
       <div class="header-controls">
+        <!-- Language Toggle: shows the language you can switch to -->
+        <button id="langToggleBtn" class="dream-icon-btn" lang="fr" aria-label="Passer en français" title="Passer en français">FR</button>
+
         <!-- Ambient Harmonic Synthesizer Toggle -->
-        <button id="soundToggleBtn" class="dream-icon-btn" aria-label="Toggle sound chimes" title="Toggle sound chimes">
+        <button id="soundToggleBtn" class="dream-icon-btn" aria-label="Toggle sound chimes" title="Toggle sound chimes" data-fr-aria-label="Activer ou couper les sons" data-fr-title="Activer ou couper les sons">
           <span class="btn-icon" id="soundIcon">♫</span>
-          <span class="btn-text">Harmonics</span>
+          <span class="btn-text" data-fr="Harmonies">Harmonics</span>
           <span class="sound-indicator" id="soundIndicator"></span>
         </button>
 
         <!-- Unicorn dance party button -->
-        <button id="unicornSpeedBtn" class="dream-icon-btn" aria-label="Unicorn dance mode" title="Dance with the unicorn!">
+        <button id="unicornSpeedBtn" class="dream-icon-btn" aria-label="Unicorn dance mode" title="Dance with the unicorn!" data-fr-aria-label="Mode danse de la licorne" data-fr-title="Dansez avec la licorne&nbsp;!">
           <span class="btn-icon">🦄</span>
-          <span class="btn-text">Dance Mood</span>
+          <span class="btn-text" data-fr="Mode danse">Dance Mood</span>
         </button>
 
         <!-- Quick Explore Pill -->
         <button id="resetOrbsBtn" class="dream-pill-btn">
-          <span>Center Orbs</span>
+          <span data-fr="Recentrer">Center Orbs</span>
         </button>
       </div>
     </div>
@@ -159,12 +162,12 @@
       <div class="aura-ring ring-2"></div>
       <div class="aura-ring ring-3"></div>
       <div class="aura-core-content">
-        <div class="core-tag">DANCE ASSOCIATION</div>
+        <div class="core-tag" data-fr="ASSOCIATION DE DANSE">DANCE ASSOCIATION</div>
         <h1 class="core-headline">Constant Dance</h1>
-        <p class="core-motto">Based in Satigny, open to activities across Geneva.</p>
+        <p class="core-motto" data-fr="Basée à Satigny, ouverte aux activités partout à Genève.">Based in Satigny, open to activities across Geneva.</p>
         <div class="core-instruction">
           <span class="pulse-dot"></span>
-          Touch or click a floating bubble to explore
+          <span data-fr="Touchez ou cliquez sur une bulle pour explorer">Touch or click a floating bubble to explore</span>
         </div>
       </div>
     </div>
@@ -177,10 +180,10 @@
           <div class="orb-highlight"></div>
           <div class="orb-inner">
             <span class="orb-icon">✦</span>
-            <span class="orb-badge">Who We Are</span>
-            <h3 class="orb-title">About</h3>
-            <p class="orb-desc">The Association</p>
-            <div class="orb-action">Open ✦</div>
+            <span class="orb-badge" data-fr="Qui sommes-nous">Who We Are</span>
+            <h3 class="orb-title" data-fr="À propos">About</h3>
+            <p class="orb-desc" data-fr="L'association">The Association</p>
+            <div class="orb-action" data-fr="Ouvrir ✦">Open ✦</div>
           </div>
           <div class="orb-glow"></div>
         </div>
@@ -191,10 +194,10 @@
           <div class="orb-highlight"></div>
           <div class="orb-inner">
             <span class="orb-icon">⚡</span>
-            <span class="orb-badge">Learn & Move</span>
-            <h3 class="orb-title">Classes</h3>
-            <p class="orb-desc">Schedule</p>
-            <div class="orb-action">Open ✦</div>
+            <span class="orb-badge" data-fr="Apprendre et bouger">Learn &amp; Move</span>
+            <h3 class="orb-title" data-fr="Cours">Classes</h3>
+            <p class="orb-desc" data-fr="Horaires">Schedule</p>
+            <div class="orb-action" data-fr="Ouvrir ✦">Open ✦</div>
           </div>
           <div class="orb-glow"></div>
         </div>
@@ -205,10 +208,10 @@
           <div class="orb-highlight"></div>
           <div class="orb-inner">
             <span class="orb-icon">🎭</span>
-            <span class="orb-badge">What's On</span>
-            <h3 class="orb-title">Events</h3>
-            <p class="orb-desc">Shows & Activities</p>
-            <div class="orb-action">Open ✦</div>
+            <span class="orb-badge" data-fr="À l'affiche">What's On</span>
+            <h3 class="orb-title" data-fr="Agenda">Events</h3>
+            <p class="orb-desc" data-fr="Spectacles">Shows &amp; Activities</p>
+            <div class="orb-action" data-fr="Ouvrir ✦">Open ✦</div>
           </div>
           <div class="orb-glow"></div>
         </div>
@@ -219,10 +222,10 @@
           <div class="orb-highlight"></div>
           <div class="orb-inner">
             <span class="orb-icon">▶</span>
-            <span class="orb-badge">Moments</span>
-            <h3 class="orb-title">Gallery</h3>
-            <p class="orb-desc">Photos & Videos</p>
-            <div class="orb-action">Open ✦</div>
+            <span class="orb-badge" data-fr="Instants">Moments</span>
+            <h3 class="orb-title" data-fr="Galerie">Gallery</h3>
+            <p class="orb-desc" data-fr="Photos et vidéos">Photos &amp; Videos</p>
+            <div class="orb-action" data-fr="Ouvrir ✦">Open ✦</div>
           </div>
           <div class="orb-glow"></div>
         </div>
@@ -233,10 +236,10 @@
           <div class="orb-highlight"></div>
           <div class="orb-inner">
             <span class="orb-icon">✉</span>
-            <span class="orb-badge">Say Hello</span>
+            <span class="orb-badge" data-fr="Dites bonjour">Say Hello</span>
             <h3 class="orb-title">Contact</h3>
-            <p class="orb-desc">Get in Touch</p>
-            <div class="orb-action">Open ✦</div>
+            <p class="orb-desc" data-fr="Nous joindre">Get in Touch</p>
+            <div class="orb-action" data-fr="Ouvrir ✦">Open ✦</div>
           </div>
           <div class="orb-glow"></div>
         </div>
@@ -256,8 +259,8 @@
           <h2 id="currentRealmTitle" class="realm-window-title">Section</h2>
         </div>
 
-        <button id="closeRealmBtn" class="realm-close-btn" aria-label="Close section">
-          <span class="close-label">Close</span>
+        <button id="closeRealmBtn" class="realm-close-btn" aria-label="Close section" data-fr-aria-label="Fermer la section">
+          <span class="close-label" data-fr="Fermer">Close</span>
           <span class="close-icon">&times;</span>
         </button>
       </div>
@@ -266,52 +269,52 @@
 
         <section id="realm-about" class="realm-section">
           <div class="realm-intro">
-            <span class="intro-tag">WHO WE ARE</span>
+            <span class="intro-tag" data-fr="QUI SOMMES-NOUS">WHO WE ARE</span>
             <h3>Constant Dance</h3>
-            <p>Constant Dance is a dance association active mainly in Satigny, and open to activities in the Geneva area.</p>
+            <p data-fr="Constant Dance est une association de danse active principalement à Satigny et ouverte aux activités dans la région genevoise.">Constant Dance is a dance association active mainly in Satigny, and open to activities in the Geneva area.</p>
           </div>
         </section>
 
         <section id="realm-classes" class="realm-section">
           <div class="realm-intro">
-            <span class="intro-tag">CLASSES</span>
-            <h3>Schedule coming soon</h3>
-            <p>Our class programme will be published here.</p>
+            <span class="intro-tag" data-fr="COURS">CLASSES</span>
+            <h3 data-fr="Horaires à venir">Schedule coming soon</h3>
+            <p data-fr="Notre programme de cours sera publié ici.">Our class programme will be published here.</p>
           </div>
         </section>
 
         <section id="realm-events" class="realm-section">
           <div class="realm-intro">
-            <span class="intro-tag">EVENTS</span>
-            <h3>Dates coming soon</h3>
-            <p>Upcoming shows and activities will be announced here.</p>
+            <span class="intro-tag" data-fr="ÉVÉNEMENTS">EVENTS</span>
+            <h3 data-fr="Dates à venir">Dates coming soon</h3>
+            <p data-fr="Les prochains spectacles et activités seront annoncés ici.">Upcoming shows and activities will be announced here.</p>
           </div>
         </section>
 
         <section id="realm-gallery" class="realm-section">
           <div class="realm-intro">
-            <span class="intro-tag">GALLERY</span>
-            <h3>Photos coming soon</h3>
-            <p>Pictures and videos from our activities will appear here.</p>
+            <span class="intro-tag" data-fr="GALERIE">GALLERY</span>
+            <h3 data-fr="Photos à venir">Photos coming soon</h3>
+            <p data-fr="Les photos et vidéos de nos activités apparaîtront ici.">Pictures and videos from our activities will appear here.</p>
           </div>
         </section>
 
         <section id="realm-contact" class="realm-section">
           <div class="realm-intro">
             <span class="intro-tag">CONTACT</span>
-            <h3>Contact details coming soon</h3>
-            <p>You will soon find here how to reach the association.</p>
+            <h3 data-fr="Coordonnées à venir">Contact details coming soon</h3>
+            <p data-fr="Vous trouverez bientôt ici comment joindre l'association.">You will soon find here how to reach the association.</p>
           </div>
         </section>
 
       </div>
 
       <div class="realm-dock">
-        <span class="dock-label">Go to:</span>
-        <button class="dock-pill" data-target-realm="about">About</button>
-        <button class="dock-pill" data-target-realm="classes">Classes</button>
-        <button class="dock-pill" data-target-realm="events">Events</button>
-        <button class="dock-pill" data-target-realm="gallery">Gallery</button>
+        <span class="dock-label" data-fr="Aller à&nbsp;:">Go to:</span>
+        <button class="dock-pill" data-target-realm="about" data-fr="À propos">About</button>
+        <button class="dock-pill" data-target-realm="classes" data-fr="Cours">Classes</button>
+        <button class="dock-pill" data-target-realm="events" data-fr="Agenda">Events</button>
+        <button class="dock-pill" data-target-realm="gallery" data-fr="Galerie">Gallery</button>
         <button class="dock-pill" data-target-realm="contact">Contact</button>
       </div>
     </div>
