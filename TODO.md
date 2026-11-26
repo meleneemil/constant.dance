@@ -5,15 +5,15 @@
 - [ ] Proofread the French text.
 
 ## Content
-- [ ] About: description of the association.
-- [ ] Classes: schedule, locations, how to sign up.
-- [ ] Events: upcoming shows and activities.
-- [ ] Gallery: photos and videos (with permission from the people shown).
-- [ ] Contact: public email address and social links.
-- [ ] Logo.
+- [x] Contact: public email address.
+- [ ] Events: add the 2027 dates.
+
+## Later, for the full site
+- [ ] About, Classes and Gallery (photos only with permission from the people shown).
+- [ ] Social links and logo.
+- [ ] Decide whether to bring back the first design (Git tag `orb-design`).
 
 ## Site
 - [x] Publish with GitHub Pages.
-- [ ] Connect a custom domain through Infomaniak.
-- [ ] Check the layout on phones.
-- [ ] Remove styles left over from the first version.
+- [x] Connect the domain constantdance.ch through Infomaniak.
+- [ ] Fix the certificate for www.constantdance.ch.
