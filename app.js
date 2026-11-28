@@ -1,5 +1,5 @@
 /*
- * Constant Dance: English / French switch.
+ * Constant Danse: English / French switch.
  * English is the text written in index.html. The French version sits next to
  * it in a data-fr attribute (data-fr-content translates the content attribute).
  */
