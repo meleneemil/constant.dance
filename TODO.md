@@ -15,5 +15,5 @@
 
 ## Site
 - [x] Publish with GitHub Pages.
-- [x] Connect the domain constantdance.ch through Infomaniak.
-- [ ] Fix the certificate for www.constantdance.ch.
+- [ ] Connect the domain constantdanse.ch through Infomaniak.
+- [ ] Check HTTPS on constantdanse.ch and www.constantdanse.ch.
