@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-fr="Constant Danse | Satigny &amp; Genève">Constant Danse | Satigny &amp; Geneva</title>
-  <meta name="description" content="Constant Danse is a dance association in Satigny, open to activities across Geneva." data-fr-content="Constant Danse est une association de danse à Satigny, ouverte aux activités à Genève." />
-  <link rel="icon" href="data:," />
+  <meta name="description" content="Constant Danse is a non-profit association in Satigny promoting dance and well-being. Classes from CHF 15, events across Geneva." data-fr-content="Constant Danse est une association à but non lucratif à Satigny qui promeut la danse et le bien-être. Cours dès CHF 15, événements à Genève." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" />
@@ -13,40 +14,159 @@
 </head>
 <body>
 
-  <!-- Language switch: shows the language you can switch to -->
-  <button type="button" id="langToggleBtn" class="lang-switch" lang="fr" aria-label="Passer en français">FR</button>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Constant Danse"><img src="images/logo.png" width="412" height="412" alt="" /></a>
+
+    <nav aria-label="Main" data-fr-aria-label="Navigation principale">
+      <a href="#about" data-fr="À propos">About</a>
+      <a href="#activities" data-fr="Activités">Activities</a>
+      <a href="#events" data-fr="Événements">Events</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Language switch: shows the language you can switch to -->
+    <button type="button" id="langToggleBtn" class="lang-switch" lang="fr" aria-label="Passer en français">FR</button>
+  </header>
 
   <main>
-    <!-- Ballerina in a pirouette (decorative) -->
-    <svg class="dancer" viewBox="0 0 100 150" aria-hidden="true" focusable="false">
-      <!-- Head and bun -->
-      <circle cx="50" cy="35" r="6.5" />
-      <circle cx="55.5" cy="29.5" r="3.2" />
-      <!-- Arms rounded overhead -->
-      <path class="line" d="M 44 52 C 31 47, 25 20, 46.5 10" />
-      <path class="line" d="M 56 52 C 69 47, 75 20, 53.5 10" />
-      <!-- Neck and bodice -->
-      <path d="M 48.4 40 L 51.6 40 L 52 48 C 54 49, 56 49.5, 57.5 51 C 56 60, 53 65, 53.5 74 L 46.5 74 C 47 65, 44 60, 42.5 51 C 44 49.5, 46 49, 48 48 Z" />
-      <!-- Tutu -->
-      <path class="tutu" d="M 46.5 72 C 40 76, 27 79, 14 87 Q 22 87, 26 91 Q 32 87, 38 92 Q 44 88, 50 93 Q 56 88, 62 92 Q 68 87, 74 91 Q 78 87, 86 87 C 73 79, 60 76, 53.5 72 Z" />
-      <!-- Standing leg, on pointe -->
-      <path d="M 45.5 88 C 45.5 100, 49 108, 48.6 116 C 47.8 126, 49.4 134, 49.4 147 L 50.8 147 C 52 134, 53.6 126, 52.6 116 C 52.8 108, 55 100, 54 88 Z" />
-      <!-- Raised leg, toe to knee -->
-      <path d="M 51 87 C 58 93, 68 102, 75 109.5 C 76 111, 75.5 112.5, 74 113 C 66 115, 59 117, 51.5 121 L 51 119 C 56 115, 63 111.5, 68.5 109.5 C 62 105, 54 99, 49 93 Z" />
-    </svg>
 
-    <h1>Constant Danse</h1>
-    <p class="location" data-fr="Satigny · Genève">Satigny · Geneva</p>
+    <!-- Top of the page -->
+    <section class="hero" id="top">
+      <img class="logo" src="images/logo.png" width="412" height="412"
+           alt="" />
 
-    <hr />
+      <h1>Constant Danse</h1>
+      <p class="location" data-fr="Satigny · Genève">Satigny · Geneva</p>
 
-    <p class="intro" data-fr="Une association de danse à Satigny, ouverte aux activités à Genève.">A dance association in Satigny, open to activities across Geneva.</p>
+      <hr />
 
-    <p class="events" data-fr="Événements à venir en 2027…">Events coming in 2027…</p>
+      <!-- Keywords: app.js shows them one at a time at random spots around the logo -->
+      <ul class="words">
+        <li data-fr="danser">dance</li>
+        <li data-fr="se connecter">connect</li>
+        <li data-fr="progresser">progress</li>
+        <li data-fr="se produire">perform</li>
+        <li data-fr="se développer">develop</li>
+        <li data-fr="réfléchir">think</li>
+        <li data-fr="savourer">enjoy</li>
+        <li data-fr="vivre">live</li>
+        <li data-fr="partager">share</li>
+      </ul>
+    </section>
 
-    <!-- Email, kept in two pieces so simple bots don't pick it up; app.js joins them -->
-    <a class="email" data-user="konfytrou" data-domain="gmail.com">Email</a>
+    <!-- About -->
+    <section class="section section--tint" id="about">
+      <div class="wrap">
+        <h2 data-fr="À propos">About</h2>
+
+        <p class="lead" data-fr="Constant Danse est une association à but non lucratif basée à Satigny, ouverte aux activités à Genève. Nous promouvons la danse et la culture à travers des cours, des ateliers et des spectacles pour tous les âges.">Constant Danse is a non-profit association based in Satigny, open to activities across Geneva. We promote dance and culture through classes, workshops and performances for all ages.</p>
+
+      </div>
+    </section>
+
+    <!-- Activities -->
+    <section class="section" id="activities">
+      <div class="wrap">
+        <h2 data-fr="Activités">Activities</h2>
+
+        <!-- Split in pieces because the language switch replaces plain text only, not links -->
+        <p class="lead"><span data-fr="Les cours de danse sont donnés par ">Dance classes are given by </span><a href="https://konstantinadance.com" target="_blank" rel="noopener">Konstantina</a><span data-fr=" à la Salle rythmique (École de la Mairie de Satigny). "> at the Salle rythmique (Ecole Mairie de Satigny). </span><a href="#contact" data-fr="Écrivez-nous pour les détails">Write to us for details</a><span data-fr=" et les disponibilités. Les cours démarrent à partir de CHF 15."> and availability. Classes start from CHF 15.</span></p>
+
+        <h3 class="label" data-fr="Horaires 2026–2027">Timetable 2026–2027</h3>
+
+        <!-- Source: Programme 2026-2027.pdf (CERN classes left out on purpose) -->
+        <div class="classes">
+          <article class="card">
+            <h4 data-fr="Mardi">Tuesday</h4>
+            <ul class="slots">
+              <li><time data-fr="16h30–17h30">16:30–17:30</time><span data-fr="Danse classique · 7&#8288;–&#8288;9&nbsp;ans">Ballet · ages&nbsp;7&#8288;–&#8288;9</span><b class="tag" data-fr="Complet">Full</b></li>
+              <li><time data-fr="17h30–18h30">17:30–18:30</time><span data-fr="Danse classique · 10&#8288;–&#8288;12&nbsp;ans (pointes incluses)">Ballet · ages&nbsp;10&#8288;–&#8288;12 (pointe work included)</span><b class="tag" data-fr="Complet">Full</b></li>
+              <li><time data-fr="18h30–19h30">18:30–19:30</time><span data-fr="Danse classique · 12&#8288;–&#8288;16&nbsp;ans">Ballet · ages&nbsp;12&#8288;–&#8288;16</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h4 data-fr="Mercredi">Wednesday</h4>
+            <ul class="slots">
+              <li><time data-fr="16h30–17h30">16:30–17:30</time><span data-fr="Danse contemporaine · 9&#8288;–&#8288;11&nbsp;ans">Contemporary · ages&nbsp;9&#8288;–&#8288;11</span></li>
+              <li><time data-fr="17h40–18h40">17:40–18:40</time><span data-fr="Danse classique · 12&#8288;–&#8288;16&nbsp;ans (pointes 18h40–19h00)">Ballet · ages&nbsp;12&#8288;–&#8288;16 (pointe work 18:40–19:00)</span></li>
+              <li><time data-fr="19h00–20h00">19:00–20:00</time><span data-fr="Danse contemporaine · adultes">Contemporary · adults</span></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h4 data-fr="Jeudi">Thursday</h4>
+            <ul class="slots">
+              <li><time data-fr="16h30–17h30">16:30–17:30</time><span data-fr="Modern jazz · 9&#8288;–&#8288;11&nbsp;ans">Modern jazz · ages&nbsp;9&#8288;–&#8288;11</span></li>
+              <li><time data-fr="17h30–18h30">17:30–18:30</time><span data-fr="Danse contemporaine · 12&#8288;–&#8288;14&nbsp;ans">Contemporary · ages&nbsp;12&#8288;–&#8288;14</span><b class="tag" data-fr="Complet">Full</b></li>
+              <li><time data-fr="18h30–19h30">18:30–19:30</time><span data-fr="Danse classique · adultes">Ballet · adults</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="center"><a class="button" href="#contact" data-fr="Nous contacter">Get in touch</a></p>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section class="section section--tint" id="events">
+      <div class="wrap">
+        <h2 data-fr="Événements">Events</h2>
+
+        <h3 class="label" data-fr="À venir">Upcoming</h3>
+        <ul class="event-list">
+          <li>
+            <time data-fr="Mars 2027">March 2027</time>
+            <strong>What women carry</strong>
+            <span data-fr="Plus d’infos bientôt…">More info soon…</span>
+          </li>
+          <li>
+            <time data-fr="19 juin 2027" datetime="2027-06-19">19 June 2027</time>
+            <strong data-fr="D’où viens-tu ?">D’où viens-tu ?</strong>
+            <span data-fr="Spectacle de fin d’année scolaire">End of school year performance</span>
+          </li>
+        </ul>
+
+        <h3 class="label" data-fr="Événements passés">Past events</h3>
+        <p class="note" data-fr="Photos et souvenirs de nos événements à venir bientôt.">Photos and memories from our events, coming soon.</p>
+
+        <!--
+          Photos, once we have them (copy this block, one <figure> per photo, files in the images folder):
+
+          <div class="gallery">
+            <figure>
+              <img src="images/example.jpg" width="1200" height="800" loading="lazy"
+                   alt="Describe the photo" data-fr-alt="Décrire la photo" />
+              <figcaption data-fr="Légende en français">Caption in English</figcaption>
+            </figure>
+          </div>
+        -->
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="wrap center">
+        <h2>Contact</h2>
+
+        <p class="lead" data-fr="Une question sur les cours ou les événements ? Écrivez-nous.">Questions about classes or events? Write to us.</p>
+
+        <!-- Email, kept in two pieces so simple bots don't pick it up; app.js joins them -->
+        <a class="email" data-user="konfytrou" data-domain="gmail.com">Email</a>
+
+        <!-- The map loads only when asked, so Google sees nothing until the visitor chooses -->
+        <button type="button" class="button map-button" data-fr="Afficher le plan · charge Google Maps">Show map · loads Google Maps</button>
+        <div class="map" hidden></div>
+
+        <p><a class="plain" href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+de+Satigny+17+rampe+de+Choully+1242+Satigny" target="_blank" rel="noopener" data-fr="Ouvrir dans Google Maps">Open in Google Maps</a></p>
+      </div>
+    </section>
+
   </main>
+
+  <footer>
+    <p data-fr="Constant Danse · association à but non lucratif · Satigny">Constant Danse · non-profit association · Satigny</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>

@@ -1,13 +1,16 @@
-/* Constant Danse: simple temporary page */
+/* Constant Danse: one-page site */
 
 :root {
   color-scheme: light;
   --paper: #f8f5f0;
+  --paper-deep: #f0eadf;
   --ink: #221f1c;
   --muted: #6b635a;
   --accent: #8a6736;
+  --line: rgba(138, 103, 54, 0.3);
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Inter', system-ui, sans-serif;
+  --bar: 56px; /* height of the top bar */
 }
 
 * {
@@ -16,128 +19,95 @@
   padding: 0;
 }
 
-/* Sizes below are in rem, so the whole page shrinks on short screens
-   and fits without scrolling */
 html {
-  font-size: 16px;
-  font-size: clamp(7px, 2.1vh, 16px);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+}
+
+/* Visitors who ask their device for less motion get no smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  /* No movement: show the words in a row under the logo instead */
+  .words {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.2rem;
+    max-width: 30rem;
+    margin-top: 2rem;
+    font-size: 1.5rem;
+  }
+
+  .words li {
+    position: static;
+    translate: none;
+    opacity: 1;
+    animation: none;
+  }
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100svh; /* visible height on phones, browser bars excluded */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2.25rem 24px;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  text-align: center;
+  line-height: 1.6;
 }
 
-main {
-  width: 100%;
-  max-width: 640px;
+a {
+  color: inherit;
 }
 
-.dancer {
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 0 24px;
+  background: rgba(248, 245, 240, 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
   display: block;
-  width: 5.5rem;
-  height: 8.25rem;
-  margin: 0 auto 1.25rem;
-  fill: var(--accent);
-  animation: pirouette 7s linear infinite;
+  line-height: 0;
 }
 
-.dancer .line {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
+.brand img {
+  display: block;
+  width: 42px;
+  height: 42px;
 }
 
-.dancer .tutu {
-  fill-opacity: 0.55;
+.topbar nav {
+  display: flex;
+  gap: 1.6rem;
 }
 
-@keyframes pirouette {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
-
-/* Stand still for visitors who ask their device for less motion */
-@media (prefers-reduced-motion: reduce) {
-  .dancer { animation: none; }
-}
-
-h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 10vw, 5.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-}
-
-.location {
-  margin-top: 1.1rem;
-  color: var(--accent);
-  font-size: max(0.78rem, 10px);
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-}
-
-hr {
-  width: 48px;
-  margin: 2.5rem auto;
-  border: 0;
-  border-top: 1px solid var(--accent);
-}
-
-.intro {
-  max-width: 34ch;
-  min-height: 2.8em; /* two lines */
-  display: grid;
-  align-content: center;
-  margin: 0 auto;
-  font-family: var(--serif);
-  font-size: max(1.6rem, 17px);
-  line-height: 1.4;
-  text-wrap: balance;
-}
-
-/* Phones: reserve a third line, so switching language moves nothing */
-@media (max-width: 600px) {
-  .intro { min-height: 4.2em; }
-}
-
-.events {
-  margin-top: 1.75rem;
+.topbar nav a {
   color: var(--muted);
-  font-family: var(--serif);
-  font-size: max(1.3rem, 15px);
-  font-style: italic;
-}
-
-.email {
-  display: inline-block;
-  margin-top: 2.75rem;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--accent);
-  color: var(--ink);
-  font-size: max(0.95rem, 13px);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-decoration: none;
-  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.email:hover {
+.topbar nav a:hover {
   color: var(--accent);
 }
 
 .lang-switch {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+  flex: none;
   width: 52px; /* fixed, so FR and EN take the same space */
   height: 34px;
   border: 1px solid transparent;
@@ -154,8 +124,409 @@ hr {
   color: var(--accent);
 }
 
+/* Phones: the name makes room for the menu */
+@media (max-width: 720px) {
+  .topbar { padding-left: 14px; }
+  .brand { display: none; }
+  .topbar nav { flex: 1; justify-content: space-around; gap: 0.4rem; }
+  .topbar nav a { font-size: 0.68rem; letter-spacing: 0.08em; }
+}
+
+/* ---------- Top of the page ---------- */
+
+.hero {
+  min-height: calc(100svh - var(--bar));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 24px;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  width: clamp(240px, 70vw, 420px);
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+/* The title is in the logo; keep it in the page for search engines and screen readers */
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.location {
+  margin-top: 1.1rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+hr {
+  width: 48px;
+  margin: 2.5rem auto;
+  border: 0;
+  border-top: 1px solid var(--accent);
+}
+
+/*
+ * Keywords that fade in and out around the logo, over the whole top section.
+ * app.js picks a random free spot for each word (left / top) and adds .show,
+ * which runs the 4 s fade in, hold, fade out below. A word starts every 2 s, so about two show at once.
+ */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.words {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  pointer-events: none;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--ink) 62%, var(--paper)); /* softer than the main text */
+}
+
+.words li {
+  position: absolute;
+  opacity: 0;
+}
+
+.words li.show {
+  animation: word 4s linear forwards;
+}
+
+/* Soft arrival: out of focus and a little low, then sharp; leaves by drifting up and blurring again */
+@keyframes word {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(16px) scale(0.96);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  35% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+  62% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-3px) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(-14px) scale(1.02);
+  }
+}
+/* ---------- Sections ---------- */
+
+.section {
+  padding: 5.5rem 24px;
+}
+
+.section--tint {
+  background: var(--paper-deep);
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 48px;
+  margin: 1.4rem auto 2.2rem;
+  border-top: 1px solid var(--accent);
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 0 auto 2.5rem;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.label {
+  margin: 0 0 1.1rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.note {
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.note:last-child {
+  margin-bottom: 0;
+}
+
+/* Cards: one per day in the timetable */
+.classes {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.slots {
+  list-style: none;
+}
+
+.slots li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.slots time {
+  color: var(--ink);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.slots time {
+  grid-area: 1 / 1;
+}
+
+.slots span {
+  grid-area: 2 / 1 / 3 / -1;
+}
+
+/* Small grey bubble for a class that is full, on the time's row, at the right */
+.tag {
+  grid-area: 1 / 2;
+  justify-self: end;
+  padding: 0.12rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.card h4 {
+  margin-bottom: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.classes + .center {
+  margin-top: 2.5rem;
+}
+
+/* Buttons and links */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: 500 0.9rem var(--sans);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.plain {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.plain:hover {
+  color: var(--accent);
+}
+
+/* ---------- Contact ---------- */
+
+.email {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--accent);
+  font-size: 1.1rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  color: var(--accent);
+}
+
+.lead a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.lead a:hover {
+  color: var(--accent);
+}
+
+/* Without this, .button's display would override the hidden attribute */
+[hidden] {
+  display: none !important;
+}
+
+.map-button {
+  display: block;
+  margin: 2.5rem auto 1.5rem;
+}
+
+/* Upcoming events */
+.event-list {
+  margin-bottom: 2.5rem;
+  list-style: none;
+  text-align: center;
+}
+
+.event-list li {
+  padding: 1.1rem 0;
+}
+
+.event-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.event-list time {
+  display: block;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.event-list strong {
+  display: block;
+  margin: 0.25rem 0;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.event-list span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.map {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--line);
+}
+
+.center .plain {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* ---------- Photos (when we have them) ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 2.5rem;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  padding: 2rem 24px 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+/* ---------- Keyboard focus ---------- */
+
 .lang-switch:focus-visible,
-.email:focus-visible {
+.email:focus-visible,
+.button:focus-visible,
+.plain:focus-visible,
+.topbar a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
