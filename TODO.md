@@ -10,7 +10,7 @@
 - [x] Activities: 2026-2027 timetable (CERN classes left out on purpose).
 - [ ] Check the French text.
 - [ ] Map: it still points at the Mairie de Satigny (17, rampe de Choully); check it is the right spot for the Salle rythmique.
-- [x] Upcoming events: What women carry (March 2027), D'où viens-tu ? (19 June 2027). Check the year and the title spelling.
+- [x] Upcoming events: What women carry (March 2027), La valise (19 June 2027). Check the year.
 - [ ] Team / bios: removed for now, add back when wanted.
 - [ ] Events: add the 2027 dates and the past events.
 - [ ] Photos (ours, no stock), shown on the main page and under Events. No children's faces, and only with permission from the people shown.
